@@ -22,16 +22,16 @@ final class SwipeBar extends FrameLayout {
     private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private TextView text(String value){TextView t=new TextView(getContext());t.setText(value);t.setTextColor(AppTheme.onAccent(getContext()));t.setTextSize(17);t.setTypeface(null,Typeface.BOLD);t.setGravity(Gravity.CENTER);return t;}
     private void normal(){
-        confirming=false;removeAllViews();android.graphics.drawable.GradientDrawable background=AppTheme.background(enabled?AppTheme.page(getContext()):AppTheme.accent(getContext()),dp(17));if(enabled)background.setStroke(dp(2),AppTheme.accent(getContext()));setBackground(background);setContentDescription(enabled?"แตะเพื่อหยุด":"ปัดเพื่อเริ่ม");
-        TextView label=text(enabled?"แตะเพื่อหยุด":"ปัดเพื่อเริ่ม  ››");if(enabled)label.setTextColor(AppTheme.ink(getContext()));if(!enabled)label.setPadding(dp(50),0,0,0);addView(label,new LayoutParams(-1,-1));
+        confirming=false;removeAllViews();android.graphics.drawable.GradientDrawable background=AppTheme.background(enabled?AppTheme.page(getContext()):AppTheme.accent(getContext()),dp(8));if(enabled)background.setStroke(dp(2),AppTheme.accent(getContext()));setBackground(background);setContentDescription(enabled?"แตะเพื่อหยุด":"ปัดเพื่อเริ่ม");
+        TextView label=text(enabled?"แตะเพื่อหยุด":"ปัดเพื่อเริ่ม  ››");if(enabled)label.setTextColor(AppTheme.ink(getContext()));if(!enabled)label.setPadding(dp(44),0,0,0);addView(label,new LayoutParams(-1,-1));
         setOnClickListener(enabled?v->confirmStop():null);
-        if(!enabled){handle=new ArrowHandle(getContext());handle.setBackground(AppTheme.background(AppTheme.surface(getContext()),dp(12)));handle.setElevation(dp(2));addView(handle,new LayoutParams(dp(48),-1,Gravity.START));}
+        if(!enabled){handle=new ArrowHandle(getContext());handle.setBackground(AppTheme.background(0xFFFFFFFF,dp(4)));handle.setElevation(dp(1));addView(handle,new LayoutParams(dp(42),-1,Gravity.START));}
     }
     private void confirmStop(){
         confirming=true;removeAllViews();setOnClickListener(null);setContentDescription("แตะยืนยันทางขวาเพื่อหยุด แตะที่อื่นเพื่อยกเลิก");
         LinearLayout choices=new LinearLayout(getContext());choices.setGravity(Gravity.CENTER_VERTICAL);addView(choices,new LayoutParams(-1,-1));
         TextView hint=text("หยุดทำงานหรือไม่?");hint.setTextColor(AppTheme.ink(getContext()));choices.addView(hint,new LinearLayout.LayoutParams(0,-1,1));hint.setOnClickListener(v->cancelStop());
-        TextView confirm=text("ยืนยัน");confirm.setTag("stop-confirm");confirm.setTextSize(14);confirm.setBackground(AppTheme.background(AppTheme.accent(getContext()),dp(11)));confirm.setElevation(dp(3));LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(dp(90),-1);cp.setMargins(dp(8),dp(2),dp(3),dp(3));choices.addView(confirm,cp);confirm.setOnClickListener(v->{confirming=false;commit.getAsBoolean();});
+        TextView confirm=text("ยืนยัน");confirm.setTag("stop-confirm");confirm.setTextSize(14);confirm.setBackground(AppTheme.background(AppTheme.accent(getContext()),dp(8)));confirm.setElevation(dp(3));LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(dp(90),-1);cp.setMargins(dp(8),dp(2),dp(3),dp(3));choices.addView(confirm,cp);confirm.setOnClickListener(v->{confirming=false;commit.getAsBoolean();});
     }
     void cancelStop(){if(confirming)normal();}
     boolean isConfirming(){return confirming;}

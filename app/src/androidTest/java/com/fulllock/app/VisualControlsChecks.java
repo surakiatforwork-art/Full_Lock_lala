@@ -1,0 +1,12 @@
+package com.fulllock.app;
+import android.app.*;import android.os.*;import android.content.*;import android.view.*;import android.widget.*;import android.graphics.*;
+public class VisualControlsChecks extends Instrumentation {
+ public void onCreate(Bundle b){super.onCreate(b);start();}
+ public void onStart(){Bundle out=new Bundle();int result=Activity.RESULT_OK;try{
+  Context c=getTargetContext();if(!c.getPackageName().endsWith(".qa"))throw new AssertionError("QA only");Store.prefs(c).edit().putBoolean("permissionsReviewed",true).putBoolean("usageIntroSeen",true).putBoolean("enabled",false).commit();RootMode.setEnabled(c,true);
+  MainActivity a=(MainActivity)startActivitySync(new Intent(c,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));waitForIdleSync();
+  runOnMainSync(()->{View root=a.getWindow().getDecorView();if(root.findViewWithTag("root-mode-toggle")!=null)throw new AssertionError("root switch still in filters");View include=root.findViewWithTag("rootRateIncludePickup"),distance=root.findViewWithTag("rootDistanceOn");if(!(include instanceof BoldSwitch)||distance==null)throw new AssertionError("missing styled controls");ViewGroup card=(ViewGroup)include.getParent().getParent();if(card.indexOfChild((View)distance.getParent())>=card.indexOfChild((View)include.getParent()))throw new AssertionError("pickup switch order");save(a,"filter-controls.png");root.findViewWithTag("open-menu").performClick();View toggle=root.findViewWithTag("root-mode-toggle");if(!(toggle instanceof BoldSwitch))throw new AssertionError("drawer root switch");save(a,"drawer-controls.png");});
+  runOnMainSync(a::finish);out.putString("result","PASS toggle placement/style, pickup option below distance; QA screenshots saved");
+ }catch(Throwable error){result=Activity.RESULT_CANCELED;out.putString("failure",error.toString());}finish(result,out);}
+ private void save(Activity a,String name){try{View view=a.getWindow().getDecorView();view.measure(View.MeasureSpec.makeMeasureSpec(view.getWidth(),View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(view.getHeight(),View.MeasureSpec.EXACTLY));view.layout(0,0,view.getMeasuredWidth(),view.getMeasuredHeight());Bitmap b=Bitmap.createBitmap(view.getWidth(),view.getHeight(),Bitmap.Config.ARGB_8888);view.draw(new Canvas(b));try(var f=new java.io.FileOutputStream(new java.io.File(a.getCacheDir(),name))){b.compress(Bitmap.CompressFormat.PNG,100,f);}b.recycle();}catch(Exception e){throw new RuntimeException(e);}}
+}

@@ -1,0 +1,28 @@
+Git synchronization — 2026-12-03
+
+Source versions: Full Lock 0.1.55 (56), Probe 0.0.55 (55).
+Included production source modules, tests, documentation, and tutorial source.
+Excluded local reverse-engineering artifacts, captured device data, build logs, generated tutorial media, lab UI project, new APK archives, machine-specific properties, and private key material.
+Existing tracked website APK assets were not removed or replaced.
+Merged origin/main 94dfea4 (website download metadata) by fast-forward before this source commit.
+
+Signing precautions:
+Private release signing properties remain outside the checkout.
+No signing key/property filenames found among tracked files or historical path names.
+Staged content scan checked private-key headers, common access-token formats, credential URLs, password literals, disallowed key/config filenames, and JKS magic.
+Two password literals in control-center/checks.cjs are local mock test fixtures, not production credentials.
+No other matches found by those checks. This is not an exhaustive proof that arbitrary secrets cannot exist.
+New binary source assets: Xposed compile-time API JAR, tutorial icons/art, and Thai font. No keystore or signing properties staged.
+
+Validation:
+Android release assemble: passed.
+UiDiagnosticPacketTest: 6 tests, 0 failures, 0 errors.
+Advanced FLP profile checks: passed.
+Full lintRelease: failed with 2 errors (plus 35 warnings):
+- LocalRelayMain.java: MissingPermission, INTERACT_ACROSS_USERS.
+- RelayEndpoint.java: UnspecifiedRegisterReceiverFlag.
+Control-center checks: failed at checks.cjs:40 (checkin().allowed is undefined).
+Website checks: failed at website-checks.mjs:30 (legacy direct-link count expects 3, finds 0).
+Website-download checks: failed at website-download-checks.mjs:8 (SHA256SUMS contains both stable and versioned APK lines; test expects one).
+These failures are recorded as outstanding; they were not hidden, suppressed, or repaired as part of repository synchronization.
+No deployment, release publication, test-device reinstallation, or hook behavior change was performed in this task.

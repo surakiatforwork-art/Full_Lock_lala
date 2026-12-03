@@ -1,11 +1,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <permission android:name="${applicationId}.CONTROL_PROBE" android:protectionLevel="signature"/>
+    <uses-permission android:name="${applicationId}.CONTROL_PROBE"/>
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- Granted by the user's Usage Access app-op, not a runtime/system permission grant. -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
-    <application android:name=".FullLockApp" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="Full Lock" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:allowBackup="false" android:fullBackupContent="@xml/backup_rules" android:dataExtractionRules="@xml/data_extraction_rules" android:usesCleartextTraffic="false" android:supportsRtl="true">
+    <queries><package android:name="com.lalamove.global.driver.sea"/><package android:name="com.fulllock.driverprobe"/><package android:name="io.github.phantom.gps"/></queries>
+    <application android:name=".FullLockApp" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="${appLabel}" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:allowBackup="false" android:fullBackupContent="@xml/backup_rules" android:dataExtractionRules="@xml/data_extraction_rules" android:usesCleartextTraffic="false" android:supportsRtl="true">
+        <provider android:name=".UpdateApkProvider" android:authorities="${applicationId}.updateapk" android:exported="false" android:grantUriPermissions="true" />
+        <provider android:name=".DriverBridge" android:authorities="${applicationId}.driverbridge" android:exported="true" android:grantUriPermissions="false"/>
+        <activity android:name=".NotificationOpenActivity" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>

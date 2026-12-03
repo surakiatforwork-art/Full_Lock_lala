@@ -1,0 +1,6 @@
+package com.fulllock.app;
+import org.json.*;
+public class FilterRulesChecks{
+ static int n;static void check(boolean ok,String why){if(!ok)throw new AssertionError(why);n++;}
+ public static void main(String[]args)throws Exception{var job=JobParser.parse("[ขนส่งสินค้า] คลองสาม > บางนา","ขนส่งทันที ฿83.00 + ฿7.00");JSONObject p=new JSONObject().put("min","73.40").put("max","73.40").put("formula",3).put("fee",20);check(new FilterRules(p).rejection(job)==null,"fare fee then add tip =73.40");p.put("min","74");check(new FilterRules(p).rejection(job).contains("ราคาต่ำ"),"minimum");p.put("price",false).put("excludeOriginOn",true).put("excludedOrigins","คลองสาม");check(new FilterRules(p).rejection(job).contains("ต้นทางที่ไม่ต้องการ"),"exclusion overrides");p.put("excludeOriginOn",false).put("originOn",true).put("origins","บางเขน");check(new FilterRules(p).rejection(job).contains("ต้นทางไม่ตรง"),"origin filter");p.put("originOn",false).put("type",2);check(new FilterRules(p).rejection(job).contains("ประเภท"),"timing filter");p.put("type",0).put("serviceMask",2);check(new FilterRules(p).rejection(job).contains("ประเภท"),"passenger-only");p.put("serviceMask",1).put("price",true).put("fee",101);check(new FilterRules(p).rejection(job)!=null,"invalid fee fails closed");System.out.println("PASS "+n+" shared filter checks");}
+}

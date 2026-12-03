@@ -28,7 +28,7 @@ public class ProfileFileChecks {
         byte[] rawV1=Arrays.copyOf(rawV2,rawV2.length-10);rawV1[1]--;ProfileFile.Data legacy=ProfileFile.decode(container(rawV1));
         check(legacy.values.get("serviceMask").equals(1),"old FLP defaults to goods only");check(legacy.values.get("type").equals(values.get("type")),"old time selection preserved");check(bytes[8]==2,"new files explicitly require FLP v2");
         reject(()->ProfileFile.decode(new byte[0]),"empty file");reject(()->ProfileFile.decode(Arrays.copyOf(bytes,bytes.length-1)),"truncation");reject(()->ProfileFile.decode(Arrays.copyOf(bytes,bytes.length+1)),"trailing bytes");
-        byte[] changed=bytes.clone();changed[0]=0;reject(()->ProfileFile.decode(changed),"wrong magic");byte[] version=bytes.clone();version[8]=3;reject(()->ProfileFile.decode(version),"future format");byte[] checksum=bytes.clone();checksum[20]^=1;reject(()->ProfileFile.decode(checksum),"CRC corruption");
+        byte[] changed=bytes.clone();changed[0]=0;reject(()->ProfileFile.decode(changed),"wrong magic");byte[] version=bytes.clone();version[8]=4;reject(()->ProfileFile.decode(version),"future format");byte[] checksum=bytes.clone();checksum[20]^=1;reject(()->ProfileFile.decode(checksum),"CRC corruption");
         byte[] excess=bytes.clone();excess[13]=0x7f;reject(()->ProfileFile.decode(excess),"oversized declared payload");
         reject(()->ProfileFile.decode(container(new byte[]{0,1,1,1,0,0,0,2,(byte)0xc0,(byte)0xaf})),"invalid UTF8");
         reject(()->ProfileFile.decode(container(new byte[]{0,1,10,2,0,0,0,1,2})),"non-boolean flag");

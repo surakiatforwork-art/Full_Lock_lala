@@ -1,0 +1,9 @@
+# UI motion — local only, 2026-11-01
+- UiMotion centralizes native Android Animator/Transition timing:180ms quick,220ms expansion at1x. Relies on platform scaling exactly once; ValueAnimator.areAnimatorsEnabled skips animations at0x/battery saver. Does not write/read phone global settings or request extra permissions.
+- BoldSwitch retains native thumb behavior/scale and adds interpolated track color, cancellation/reversal, detach cleanup and immediate committed checked state. Constructor, initial preference binding and gated/reverted toggles resolve to actual checked state.
+- Parallel Fade+ChangeBounds for runtime dropdown/repeat/back/services/priority visibility. Initial layout and saved state restoration remain immediate. Explicit drawer entry/exit, profile-popup fade, page-change-only entrance and native ripple feedback added. Repaints from setting edits do not replay whole-page/drawer entrance.
+- Actual swipe duration, job retry/return timers, notification processing, root and Driver code unchanged. Existing floating-panel custom duration remains separate.
+- Validation on owned headless emulator5580, Medium_Phone_API_36.1, isolated QA package:14 checks at1x (223ms observed switch),14 at0x (immediate property target),14 at2x (379ms observed), plus22 scroll/menu/theme/root/recreation checks.64 total.
+- Previous scroll test expected immediate removal on drawer close; updated to assert removal after exit animation. Instrumentation assertion failure was test expectation, not a production exception.
+- Emulator original animator_duration_scale absent(null); restored via settings delete, confirmednull; QA packages removed and owned emulator stopped. No physical phone install/use, no actual job acceptance.
+- Offline release build passed; APK remains local app/build/outputs/apk/release/app-release.apk. No version bump, push, release or website APK update. Staging empty; website APK unchanged.

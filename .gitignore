@@ -10,3 +10,33 @@ dist/
 **/__pycache__/
 
 node_modules/
+.vercel
+.env*
+
+# Private key material and machine-local signing configuration.
+*.pfx
+*.p8
+*.key
+*.pem
+**/release.properties
+**/key.properties
+**/keystore.properties
+**/credentials*.json
+**/*service-account*.json
+
+# Local analysis, device captures, and generated packages are not source.
+/REA test*/
+/lalamovedriver source/
+/.blarc
+*.log
+*.apk
+*.aab
+*.apks
+*.xapk
+*.dex
+*.zip
+/tutorial-video/public/audio/
+/tutorial-video/public/detailed/
+/tutorial-video/public/screens/
+/docs/website-preview/
+/probe-ui-lab/

@@ -1,0 +1,17 @@
+package com.fulllock.app;
+import java.math.*;import java.util.*;import org.json.*;
+public class CommissionChecks {
+ static int checks;static void ok(boolean v){checks++;if(!v)throw new AssertionError("check "+checks);}
+ static ScreenCardParser.Card card(String reduction)throws Exception{JSONArray rows=ScreenCardParserChecks.full(ScreenCardParserChecks.A);for(int i=0;i<rows.length();i++){JSONObject n=rows.getJSONObject(i);if(n.getString("kind").equals("price"))n.put("value","88.00");}if(reduction!=null)ScreenCardParserChecks.add(rows,ScreenCardParserChecks.A,"commissionReduction",reduction);return ScreenCardParser.parse(rows).get(0);}
+ public static void main(String[] args)throws Exception{
+  ok("18".equals(Commission.reductionLabel("ค่าคอมมิชชั่นต่ำลง 18%")));ok("5".equals(Commission.reductionLabel("ค่าคอมมิชชันต่ำลง 5%")));ok("18.5".equals(Commission.reductionLabel("ค่าคอมมิชชั่นต่ำลง 18.50%")));ok(Commission.reductionLabel("หมายเหตุ ลด 18% ให้ลูกค้า")==null);ok("invalid".equals(Commission.reductionLabel("ค่าคอมมิชชั่นต่ำลง 101%")));
+  var discounted=card("18");var normal=card(null);ok(Commission.fee(20,discounted.commissionReduction()).compareTo(new BigDecimal("2"))==0);ok(Commission.net(discounted.job(),20,discounted.commissionReduction()).toPlainString().equals("86.24"));ok(Commission.net(normal.job(),20,normal.commissionReduction()).toPlainString().equals("70.40"));ok(Commission.net(discounted.job(),25,discounted.commissionReduction()).toPlainString().equals("81.84"));ok(Commission.net(discounted.job(),15,discounted.commissionReduction()).toPlainString().equals("88.00"));
+  var tipped=JobParser.parse("[ขนส่งสินค้า] บางพูด > คลองสาม","ขนส่งทันที ฿88.00 + ฿10.00");ok(Commission.net(tipped,20,new BigDecimal("18")).toPlainString().equals("96.24"));ok(Commission.net(tipped,20,new BigDecimal("18.5")).toPlainString().equals("96.68"));
+  JSONObject p=new JSONObject().put("price",true).put("min","80").put("max","100").put("formula",3).put("fee",20);ok(RootRules.baseRejection(p,discounted)==null);ok(RootRules.baseRejection(p,normal)!=null);ok(p.getInt("fee")==20);
+  p.put("rootRateOn",true).put("rootRateMin","10.91").put("rootRateMax","10.92");ok(RootRules.rejection(p,discounted,7.9)==null);ok(RootRules.rejection(p,normal,7.9)!=null);p.put("rootPriority","price:desc");ok(RootRules.compare(p,discounted,7.9,normal,7.9)<0);p.put("rootPriority","rate:desc");ok(RootRules.compare(p,discounted,7.9,normal,7.9)<0);
+  JSONArray conflict=ScreenCardParserChecks.full(ScreenCardParserChecks.A);ScreenCardParserChecks.add(conflict,ScreenCardParserChecks.A,"commissionReduction","18");ScreenCardParserChecks.add(conflict,ScreenCardParserChecks.A,"commissionReduction","5");ok(ScreenCardParser.parse(conflict).isEmpty());
+  JSONArray invalid=ScreenCardParserChecks.full(ScreenCardParserChecks.A);ScreenCardParserChecks.add(invalid,ScreenCardParserChecks.A,"commissionReduction","invalid");ok(ScreenCardParser.parse(invalid).isEmpty());
+  FloatingJobs.Item screen=new FloatingJobs.Item("screen:a",1000,discounted.job().title(),discounted.job().text(),discounted.job(),true,true);screen.commissionReduction=new BigDecimal("18");FloatingJobs.Item notification=new FloatingJobs.Item("n",1001,discounted.job().title(),discounted.job().text(),discounted.job(),true,true);notification.matches=false;FloatingJobs.copySources(screen,notification);ok(notification.matches);ok(notification.commissionReduction.compareTo(new BigDecimal("18"))==0);
+  System.out.println(checks+" commission parser/calculation/filter/ranking/merge checks passed");
+ }
+}

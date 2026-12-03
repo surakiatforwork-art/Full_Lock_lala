@@ -1,0 +1,9 @@
+package com.fulllock.app;
+import java.util.*;import org.json.*;
+public class SingleBoundChecks {
+ public static void main(String[] args)throws Exception{
+ JSONArray v=new JSONArray();String[][] fields={{"tv_new_station_address","บางกระสอ"},{"tv_new_station_address","มหาสวัสดิ์"},{"orderDistance","10 กม."},{"distance","~9.5 กม. จากคุณ"},{"name","ขนส่งสินค้า"},{"text","ขนส่งทันที"},{"priceValue","฿100.00"}};for(String[] f:fields)v.put(new JSONObject().put("id",f[0]).put("text",f[1]));var c=ScreenCardParser.parse(DetailViewParser.parse(v,"a".repeat(24))).get(0);
+ JSONObject p=new JSONObject().put("rootPickupOn",true).put("rootPickupMin","99").put("rootPickupMax","10");if(RootRules.rejection(p,c,10d)!=null)throw new AssertionError("legacy pickup minimum still active");p.put("rootPickupMax","9");if(RootRules.rejection(p,c,10d)==null)throw new AssertionError("pickup maximum ignored");p.put("rootPickupOn",false).put("rootRateOn",true).put("rootRateMin","5").put("rootRateMax","1");if(RootRules.rejection(p,c,10d)!=null)throw new AssertionError("legacy rate maximum still active");p.put("rootRateMin","11");if(RootRules.rejection(p,c,10d)==null)throw new AssertionError("rate minimum ignored");
+ Map<String,Object> m=new LinkedHashMap<>(ProfileFile.DEFAULTS);m.put("rootPickupMin","99");m.put("rootPickupMax","10");m.put("rootRateMin","40");m.put("rootRateMax","30");var data=ProfileFile.decode(ProfileFile.encode(new ProfileFile.Data("test",m)));if(!data.values.get("rootPickupMin").equals("0"))throw new AssertionError("pickup migration");if(!data.values.get("rootRateMin").equals("40"))throw new AssertionError("rate migration");if(!ProfileFile.DEFAULTS.get("themeColor").equals(0xFFF16623)||!ProfileFile.DEFAULTS.get("rootOverlayPulseMs").equals(500))throw new AssertionError("defaults");System.out.println("Single-bound rules, migration, FLP roundtrip and defaults passed");
+ }
+}

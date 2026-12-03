@@ -1,0 +1,380 @@
+[
+  {
+    "text": "ฟูลล็อก ช่วยอ่านแจ้งเตือน และเปิดงานที่ตรง",
+    "startMs": 702.625,
+    "endMs": 3189.457,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เงื่อนไขให้ครับ",
+    "startMs": 3215.791,
+    "endMs": 4005.291,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ส่วนการรับงาน คุณยังต้องปัดยืนยันในแอป ลาล่า",
+    "startMs": 5335.958333333333,
+    "endMs": 8099.124333333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "มูฟ ไดรเวอร์ เอง",
+    "startMs": 8112.291333333333,
+    "endMs": 9033.333333333332,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เริ่มจากเข้าเว็บไซต์ตามลิงก์ใต้คลิป แล้วกด",
+    "startMs": 11669.291666666666,
+    "endMs": 14024.582666666665,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ดาวน์โหลดแอป",
+    "startMs": 14050.874666666667,
+    "endMs": 14629.832666666665,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เปิดไฟล์ที่ดาวน์โหลด เพื่อติดตั้งฟูลล็อก บน",
+    "startMs": 15935.958333333332,
+    "endMs": 18199.124333333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "โทรศัพท์แอนดรอยด์",
+    "startMs": 18238.583333333332,
+    "endMs": 19146.499333333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เมื่อเปิดครั้งแรก แอปจะพาไปตั้งค่าสิทธิ์ที่",
+    "startMs": 21802.625,
+    "endMs": 24144.75,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ยังขาด ทีละข้อครับ",
+    "startMs": 24184.208,
+    "endMs": 25368.416,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "อนุญาตแล้วกดย้อนกลับมาที่ฟูลล็อก เพื่อไปข้อ",
+    "startMs": 26702.625,
+    "endMs": 29281.583,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ถัดไป",
+    "startMs": 29321.041,
+    "endMs": 29834.207000000002,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เปิดการอ่านแจ้งเตือน ปุ่มลอย และข้อมูลการใช้",
+    "startMs": 32469.291666666664,
+    "endMs": 35114.041666666664,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "งาน เพื่อซ่อนปุ่มเมื่อเปิดไดรเวอร์",
+    "startMs": 35153.49966666666,
+    "endMs": 36903.49966666666,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "อนุญาตแจ้งเตือน และตั้งค่าแบตเตอรี่ให้ทำงาน",
+    "startMs": 38235.95833333333,
+    "endMs": 40854.41533333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เบื้องหลัง จากนั้นกลับมากด เริ่มใช้งาน",
+    "startMs": 40893.874333333326,
+    "endMs": 43393.874333333326,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ที่หน้าตัวกรอง ใช้โปรไฟล์เริ่มต้นได้เลย หรือกด",
+    "startMs": 46035.958333333336,
+    "endMs": 48549.12433333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "จัดการโปรไฟล์ เพื่อสร้างชื่อใหม่",
+    "startMs": 48575.458333333336,
+    "endMs": 50207.04033333334,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ค่าที่ปรับจะบันทึกลงโปรไฟล์ที่เลือกให้",
+    "startMs": 51535.958333333336,
+    "endMs": 53838.58233333334,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "อัตโนมัติ ไม่ต้องกดบันทึกซ้ำครับ",
+    "startMs": 53838.583333333336,
+    "endMs": 55799.12433333334,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เปิดตัวกรองราคา แล้วกรอกราคาต่ำสุด และสูงสุด",
+    "startMs": 58435.958333333336,
+    "endMs": 61212.24933333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ที่ต้องการ",
+    "startMs": 61225.458333333336,
+    "endMs": 61949.12433333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เลือกวิธีคิดราคา และค่าธรรมเนียมให้ตรงกับการ",
+    "startMs": 63269.29166666667,
+    "endMs": 65756.12466666667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ใช้งาน โดยทิปจะบวกหลังหักค่าธรรมเนียม",
+    "startMs": 65756.12466666667,
+    "endMs": 68216.66566666667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เปิดต้นทาง หรือปลายทางที่ต้องการ แล้วใส่ชื่อ",
+    "startMs": 70869.29166666667,
+    "endMs": 73250.87366666667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "แขวงหรือตำบล คั่นแต่ละชื่อด้วยจุลภาค",
+    "startMs": 73264.04166666667,
+    "endMs": 75566.66666666667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ถ้ามีพื้นที่ที่ไม่อยากไป ให้ขยายเส้นทางที่ไม่",
+    "startMs": 76902.625,
+    "endMs": 79547.375,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ต้องการ แล้วเพิ่มชื่อไว้ได้ครับ",
+    "startMs": 79600.0,
+    "endMs": 81389.49900000001,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เลือกขนส่งสินค้า หรือรับส่งผู้โดยสาร อย่างใด",
+    "startMs": 84002.625,
+    "endMs": 86410.541,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "อย่างหนึ่ง",
+    "startMs": 86450.0,
+    "endMs": 86910.541,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ส่วนเวลารับงาน เลือกขนส่งทันที งานล่วงหน้า หรือ",
+    "startMs": 88235.95833333333,
+    "endMs": 90920.16533333334,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เลือกทั้งสองอย่างได้ครับ",
+    "startMs": 90920.16633333333,
+    "endMs": 92117.54033333334,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "พร้อมแล้ว ปัดแถบเริ่มไปจนสุด และปล่อยนิ้ว เพื่อ",
+    "startMs": 94735.95833333333,
+    "endMs": 97485.95833333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เปิดงานอัตโนมัติ",
+    "startMs": 97538.58333333333,
+    "endMs": 98499.12433333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "แอปจะเปิดเฉพาะงานที่ตรงเงื่อนไข หากต้องการ",
+    "startMs": 99835.95833333333,
+    "endMs": 102730.70833333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "หยุด ให้แตะแถบเดิม แล้วกดยืนยัน",
+    "startMs": 102770.16633333333,
+    "endMs": 104678.08233333332,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ตัวเลขบนกล่อง คือจำนวนงานที่ยังไม่ได้เปิดดู",
+    "startMs": 107302.625,
+    "endMs": 109921.041,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "แตะผีน้อย เพื่อดูรายการล่าสุด",
+    "startMs": 109960.541,
+    "endMs": 111644.749,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "แตะรายการเพื่อเปิดงานได้ แม้ยังไม่เริ่มโหมด",
+    "startMs": 112969.29166666667,
+    "endMs": 115179.83266666667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "อัตโนมัติ เครื่องหมายถูกสีเขียว หมายถึงตรง",
+    "startMs": 115192.99966666667,
+    "endMs": 117456.12466666667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เงื่อนไข",
+    "startMs": 117482.45766666667,
+    "endMs": 118048.24866666667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เปิดประวัติงาน เพื่อดูว่างานผ่านเงื่อนไขหรือ",
+    "startMs": 120669.29166666667,
+    "endMs": 123392.95766666667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ไม่ และเพราะอะไร",
+    "startMs": 123406.12466666667,
+    "endMs": 124353.49966666667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "แตะรายการเพื่อเปิดงานได้ หากแจ้งเตือนหมดอายุ",
+    "startMs": 125702.625,
+    "endMs": 128163.166,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "แอปจะแสดงว่า เปิดงานไม่ได้แล้ว",
+    "startMs": 128163.166,
+    "endMs": 130176.33300000001,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "หากต้องการเลือกพื้นที่จำนวนมาก ใช้หน้าตั้งค่า",
+    "startMs": 132802.625,
+    "endMs": 135486.833,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "โปรไฟล์บนเว็บไซต์ แล้วดาวน์โหลดไฟล์ เอฟ แอล พี",
+    "startMs": 135539.458,
+    "endMs": 138421.041,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "กลับมาที่แอป กดจัดการโปรไฟล์ นำเข้า แล้วเลือก",
+    "startMs": 139735.95833333334,
+    "endMs": 142775.41633333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ไฟล์ที่ดาวน์โหลด จากนั้นเลือกโปรไฟล์นั้นใช้",
+    "startMs": 142775.45833333334,
+    "endMs": 145091.24933333334,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "งานครับ",
+    "startMs": 145130.70833333334,
+    "endMs": 145578.04133333333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ตั้งค่าสิทธิ์ เลือกเงื่อนไข แล้วปัดเริ่ม แค่นี้",
+    "startMs": 148202.625,
+    "endMs": 150544.749,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ก็พร้อมใช้งานครับ",
+    "startMs": 150584.208,
+    "endMs": 151636.832,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "อย่าลืมว่า ขณะอยู่หน้าไดรเวอร์ หากไม่มีแจ้ง",
+    "startMs": 152969.29166666666,
+    "endMs": 155535.08266666665,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "เตือนส่งออกมา ฟูลล็อกจะอ่านงานนั้นไม่ได้",
+    "startMs": 155548.24966666667,
+    "endMs": 158258.74966666667,
+    "timestampMs": null,
+    "confidence": null
+  }
+]

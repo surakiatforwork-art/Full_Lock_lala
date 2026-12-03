@@ -7,7 +7,14 @@ import java.security.MessageDigest;
 
 /** Defense in depth against simple re-signing; not a replacement for server authorization. */
 final class AppIntegrity {
+    private static volatile long verifiedAt;private static volatile Boolean verified;
     static boolean trusted(Context context) {
+        if(BuildConfig.DEBUG)return true;
+        if(!"com.fulllock.app".equals(context.getPackageName())||(context.getApplicationInfo().flags&ApplicationInfo.FLAG_DEBUGGABLE)!=0)return false;
+        long now=android.os.SystemClock.elapsedRealtime();Boolean saved=verified;if(saved!=null&&now>=verifiedAt&&now-verifiedAt<10000)return saved;
+        boolean result=verify(context);verified=result;verifiedAt=now;return result;
+    }
+    private static boolean verify(Context context) {
         if (BuildConfig.DEBUG) return true;
         try {
             if ((context.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) return false;

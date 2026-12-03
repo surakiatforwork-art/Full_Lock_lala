@@ -5,6 +5,8 @@ def signingFile = file(System.getenv('FULLLOCK_SIGNING_PROPERTIES') ?: "${System
 def releaseKeys = new Properties()
 if (signingFile.exists()) signingFile.withInputStream { releaseKeys.load(it) }
 def signingReady = ['storeFile','storePassword','keyAlias','keyPassword'].every { releaseKeys.getProperty(it) }
+// Opt-in experimental non-root application. Normal release/debug builds remain unchanged.
+def lspatchEdition = project.hasProperty('lspatchEdition')
 def signerSha256 = ''
 if (signingReady) {
     def ks = java.security.KeyStore.getInstance('PKCS12')
@@ -14,7 +16,12 @@ if (signingReady) {
 android {
     namespace 'com.fulllock.app'
     compileSdk 35
-    defaultConfig { applicationId 'com.fulllock.app'; minSdk 26; targetSdk 35; versionCode 26; versionName '0.1.25'; testInstrumentationRunner 'com.fulllock.app.OverlayChecks' }
+    defaultConfig { applicationId 'com.fulllock.app'; manifestPlaceholders = [appLabel: (lspatchEdition ? 'Full Lock LSPatch (Lab)' : 'Full Lock')]; minSdk 26; targetSdk 35; versionCode 56; versionName '0.1.55'; testInstrumentationRunner (project.hasProperty('gpsBridgeChecks') ? 'com.fulllock.app.GpsBridgeChecks' : project.hasProperty('menuIssueChecks') ? 'com.fulllock.app.MenuIssueChecks' : project.hasProperty('uiMotionChecks') ? 'com.fulllock.app.UiMotionChecks' : project.hasProperty('systemDiagnosticsChecks') ? 'com.fulllock.app.SystemDiagnosticsChecks' : project.hasProperty('uiStabilityChecks') ? 'com.fulllock.app.UiStabilityChecks' : project.hasProperty('visualControlsChecks') ? 'com.fulllock.app.VisualControlsChecks' : project.hasProperty('pickupTesterChecks') ? 'com.fulllock.app.PickupTesterChecks' : project.hasProperty('relayProtocolChecks') ? 'com.fulllock.app.RelayProtocolChecks' : project.hasProperty('repeatControlsChecks') ? 'com.fulllock.app.RepeatControlsChecks' : project.hasProperty('driverControlsChecks') ? 'com.fulllock.app.DriverControlsChecks' : project.hasProperty('filterPanelsChecks') ? 'com.fulllock.app.FilterPanelsChecks' : project.hasProperty('filterCardsChecks') ? 'com.fulllock.app.FilterCardsChecks' : project.hasProperty('rootFeatureChecks') ? 'com.fulllock.app.RootSettingsChecks' : project.hasProperty('screenOcrChecks') ? 'com.fulllock.app.ScreenReaderChecks' : 'com.fulllock.app.OverlayChecks') }
+    defaultConfig { buildConfigField "boolean", "DEVICE_NOTIFICATION_CHECKS", project.hasProperty("deviceNotificationHarness") ? "true" : "false"; buildConfigField "boolean", "LSPATCH_EDITION", lspatchEdition ? "true" : "false" }
+    if (project.hasProperty("deviceNotificationHarness")) sourceSets.main.java.srcDir("src/deviceChecks/java")
+    defaultConfig {
+        buildConfigField 'String', 'CONTROL_URL', '"https://lalamove-helper.vercel.app/api/access"'
+    }
     buildFeatures { buildConfig true }
     signingConfigs {
         if (signingReady) {
@@ -31,12 +38,17 @@ android {
         }
     }
     buildTypes {
-        debug { buildConfigField 'String', 'SIGNER_SHA256', '""' }
+        debug {
+            if (lspatchEdition) { applicationIdSuffix '.lspatch' } // Keep numeric VERSION_NAME: Updates.compare requires x.y.z
+            if (project.hasProperty('menuIssueChecks') || project.hasProperty('uiMotionChecks') || project.hasProperty('systemDiagnosticsChecks') || project.hasProperty('uiStabilityChecks') || project.hasProperty('visualControlsChecks') || project.hasProperty('pickupTesterChecks') || project.hasProperty('repeatControlsChecks') || project.hasProperty('relayProtocolChecks')) applicationIdSuffix '.qa'
+            buildConfigField 'String', 'SIGNER_SHA256', '""'
+        }
         release {
             debuggable false
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (project.hasProperty('deviceNotificationHarness')) proguardFiles 'proguard-device-checks.pro'
             buildConfigField 'String', 'SIGNER_SHA256', '"' + signerSha256 + '"'
             if (signingReady) signingConfig signingConfigs.production
         }
@@ -48,3 +60,29 @@ tasks.configureEach {
         if (!signingReady) throw new GradleException('Release requires private signing properties. See docs/security.md; debug signing is not permitted.')
     }
 }
+
+
+
+android.sourceSets.main.java.srcDir(rootProject.file("shared/src/main/java"))
+
+// Bundle a matching probe for each variant, including production builds.
+['debug','release'].each { variant ->
+    def cap = variant.capitalize()
+    def generated = layout.buildDirectory.dir("generated/${variant}ProbeAssets")
+
+    def bundleProbe = tasks.register("bundle${cap}DriverProbe", Copy) {
+        dependsOn ":driverprobe:assemble${cap}"
+        from(rootProject.file("driverprobe/build/outputs/apk/${variant}/driverprobe-${variant}.apk"))
+        into(generated)
+        rename { 'driver-probe.apk' }
+    }
+    android.sourceSets.getByName(variant).assets.srcDir(files(generated).builtBy(bundleProbe))
+    tasks.matching { it.name == "merge${cap}Assets" || (it.name.contains(cap) && it.name.toLowerCase().contains("lint")) }.configureEach { dependsOn "bundle${cap}DriverProbe" }
+}
+
+android.sourceSets.main.java.srcDir(rootProject.file("transport/src/main/java"))
+
+if(project.hasProperty("menuIssueChecks") || project.hasProperty("pickupTesterChecks")){dependencies {androidTestImplementation files(rootProject.file("driverprobe/libs/xposed-api-82.jar"))}}
+
+// JVM tests for the bounded UI diagnostic projection; not packaged in the app.
+dependencies { testImplementation "junit:junit:4.13.2"; testImplementation "org.json:json:20240303" }

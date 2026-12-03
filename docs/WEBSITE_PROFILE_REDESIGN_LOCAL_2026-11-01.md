@@ -1,0 +1,10 @@
+# Website profile redesign — local preview, 2026-11-01
+- User explicitly requested preview only, no push. No Android/source/publication files committed.
+- Intent-first area flow: origin/destination, wanted/excluded, list(default)/map, one contextual add button. Province/district/zone/search and whole-scope selection retained; district+province context shown; existing same-name/substring warning rules retained.
+- Distinct pressed/secondary/disabled states, selection count and reason, gray saved-area chips, small-screen card sequence1→2→3, review summary and export.
+- Optional root profile settings: payment, pricing, maximum pickup, minimum rate, route distance range, include pickup, services, eligible-only ordered priorities with per-field direction and move/drag controls. App root permissions and automatic acceptance are never enabled/exported by this UI. No FLP import feature.
+- FLP encoder supports unchanged ordered field IDs, v2 basic and v3 extended, #F16623 defaults and size/type/choice/range checks. Public codec has only data schema/serialization, no Android/root execution code.
+- Checks passed: JS syntax, advanced profile v3/CRC/field-ID parity/invalid input cases, existing18 codec checks, Node-generated advanced profile decoded by app Java, actual browser download via downloadMedia decoded by app Java with configured root minimum5.
+- Browser verified area search, selection, substring warning, exclusions, disabled/enabled add, lazy map loading, root options and payment criterion disappearance when only one payment type selected. Mobile390px and desktop1200px iframe previews reviewed. No ADB or Android installs.
+- Preview server: Python localhost127.0.0.1:8088 serving generated dist/ (public website/assets/codec/APK only), exec session79492. Main /profile.html#area-picker; /preview-mobile.html; /preview-desktop.html. Wrapper HTML is preview-only in dist and is not part of production packaging.
+- Screenshot docs/website-preview/profile-mobile-redesign.png. Git HEAD remains014aa75; no staged files.

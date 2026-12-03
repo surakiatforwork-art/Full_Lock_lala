@@ -11,6 +11,10 @@ final class Profiles {
     private static final SharedPreferences.OnSharedPreferenceChangeListener listener=(p,key)->{if(ProfileFile.DEFAULTS.containsKey(key))saveActive();};
     static synchronized void initialize(Context context){
         SharedPreferences settings=Store.prefs(context);
+        if(!settings.contains("rootPrioritySchema"))settings.edit().putString("rootPriority",RootRules.migrateLegacyPriority(settings.getString("rootPriority",""),settings.getString("rootPayOrder","เงินสด,เครดิต"))).putInt("rootPrioritySchema",2).apply();
+        if(!settings.contains("rootServicesOn"))settings.edit().putBoolean("rootServicesOn",!settings.getString("rootServices","").isBlank()).apply();
+        if(!settings.contains("rootPriorityOn"))settings.edit().putBoolean("rootPriorityOn",!settings.getString("rootPriority","").isBlank()).apply();
+        if(!settings.contains("rootRepeatOn"))settings.edit().putBoolean("rootRepeatOn",!settings.getBoolean("rootNoRepeat",false)).apply();
         if(prefs==settings)return;
         if(prefs!=null)prefs.unregisterOnSharedPreferenceChangeListener(listener);prefs=settings;
         JSONArray list=entries();String id=prefs.getString(ACTIVE,"");

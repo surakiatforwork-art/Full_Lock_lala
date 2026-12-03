@@ -107,6 +107,9 @@ final class FloatingJobView {
     private void clampFab(){fabParams.x=Math.max(0,Math.min(fabParams.x,screenWidth()-fabParams.width));fabParams.y=Math.max(0,Math.min(fabParams.y,screenHeight()-dp(110)));}
     private void updateFab(){if(fab!=null)try{wm.updateViewLayout(fab,fabParams);}catch(IllegalArgumentException | SecurityException e){hide();}}
     void offer(FloatingJobs.Item item){model.put(item,visible());handler.removeCallbacks(timeout);render();if(scroll!=null)scroll.scrollTo(0,0);if(model.mode==FloatingJobs.Mode.PREVIEW)handler.postDelayed(timeout,3000);}
+    void updateScreen(FloatingJobs.Item item){for(int i=0;i<model.items.size();i++){FloatingJobs.Item old=model.items.get(i);if(!old.screenKey.equals(item.screenKey))continue;FloatingJobs.copySources(old,item);if(!java.util.Objects.equals(old.commissionReduction,item.commissionReduction)||old.matches!=item.matches||!old.extraSummary.equals(item.extraSummary)||!old.available){model.items.set(i,item);render();}return;}}
+    void failedScreen(String key){for(FloatingJobs.Item item:model.items)if(key.equals(item.screenKey)){failed(item);return;}}
+    void failed(FloatingJobs.Item item){Toast.makeText(context,"เปิดงานไม่ได้แล้ว",Toast.LENGTH_SHORT).show();Vibrator vibrator=context.getSystemService(Vibrator.class);if(vibrator!=null&&vibrator.hasVibrator())vibrator.vibrate(VibrationEffect.createOneShot(45,VibrationEffect.DEFAULT_AMPLITUDE));if(rows!=null)for(int i=0;i<rows.getChildCount();i++){View v=rows.getChildAt(i);if(item.id.equals(v.getTag()))ObjectAnimator.ofFloat(v,View.TRANSLATION_X,0,-dp(7),dp(7),-dp(5),dp(5),0).setDuration(350).start();}}
     void toggle(){handler.removeCallbacks(timeout);if(model.mode==FloatingJobs.Mode.PINNED)model.collapse();else model.open();render();}
     void removed(String key,long time){model.removed(key,time);render();}
     void reset(){handler.removeCallbacks(timeout);model.reset();render();}
@@ -136,24 +139,27 @@ final class FloatingJobView {
         }else for(int i=0;i<desired.size();i++){
             FloatingJobs.Item item=desired.get(i);View existing=rows.findViewWithTag(item.id);
             if(existing!=null){int index=rows.indexOfChild(existing);if(index!=i){rows.removeView(existing);rows.addView(existing,i);}bind((LinearLayout)existing,item,opening);}
-            else {LinearLayout row=new LinearLayout(context);row.setOrientation(LinearLayout.VERTICAL);row.setTag(item.id);row.setClipToOutline(true);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,rowHeight());lp.bottomMargin=dp(4);rows.addView(row,i,lp);bind(row,item,true);}
+            else {LinearLayout row=new LinearLayout(context);row.setOrientation(LinearLayout.VERTICAL);row.setTag(item.id);row.setClipToOutline(true);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,item.extraSummary.isEmpty()?rowHeight():dp(116*Math.max(1,context.getResources().getConfiguration().fontScale)));lp.bottomMargin=dp(4);rows.addView(row,i,lp);bind(row,item,true);}
         }
         rows.post(this::positionPanel);
     }
     private void bind(LinearLayout row,FloatingJobs.Item item,boolean animateMark){
-        row.removeAllViews();row.setGravity(Gravity.TOP);row.setBackground(background(AppTheme.surface(context),18));
+        row.setTag(item.id);row.removeAllViews();row.setGravity(Gravity.TOP);row.setBackground(background(AppTheme.surface(context),18));
         TextView type=text(item.job==null?"งานขนส่ง":item.job.type()+" · "+item.job.category(),9,true);type.setTextColor(AppTheme.onAccent(context));type.setPadding(dp(8),dp(2),dp(8),dp(2));type.setBackgroundColor(AppTheme.jobColor(context,item.job));row.addView(type,new LinearLayout.LayoutParams(-1,-2));
         LinearLayout route=new LinearLayout(context);route.setGravity(Gravity.CENTER_VERTICAL);route.setPadding(dp(8),0,dp(8),0);
         String title=item.job==null?item.title:item.job.origin()+" → "+item.job.destination();
         TextView path=text(title,11,true);path.setTextColor(AppTheme.ink(context));path.setMaxLines(2);path.setEllipsize(android.text.TextUtils.TruncateAt.END);route.addView(path,new LinearLayout.LayoutParams(0,-2,1));
         if(item.job!=null){
-            String amount="฿"+item.job.overlayNet(Store.prefs(context).getInt("fee",20)).toPlainString();
+            String amount="฿"+Commission.net(item.job,Store.prefs(context).getInt("fee",20),item.commissionReduction).toPlainString();
             TextView net=text(amount,18,true);net.setTextColor(AppTheme.ink(context));net.setSingleLine(true);net.setMaxWidth(dp(112));net.setAutoSizeTextTypeUniformWithConfiguration(10,18,1,android.util.TypedValue.COMPLEX_UNIT_SP);net.setPadding(dp(4),0,dp(4),0);net.setContentDescription("สุทธิ "+amount+" บาท");route.addView(net);
         }
-        if(item.matches){TextView mark=text("✓",28,true);mark.setTextColor(0xFF1FA65B);mark.setContentDescription("ตรงเงื่อนไข");route.addView(mark);if(animateMark)blink(mark);}row.addView(route,new LinearLayout.LayoutParams(-1,0,1));
+        if(item.matches){TextView mark=text("✓",28,true);mark.setTextColor(0xFF1FA65B);mark.setContentDescription("ตรงเงื่อนไข");route.addView(mark);if(animateMark)blink(mark);}row.addView(route,item.extraSummary.isEmpty()?new LinearLayout.LayoutParams(-1,0,1):new LinearLayout.LayoutParams(-1,dp(38*Math.max(1,context.getResources().getConfiguration().fontScale))));
         TextView price=text(item.job==null?item.text:"฿"+item.job.fare()+" + ฿"+item.job.tip(),11,true);price.setTextColor(AppTheme.ink(context));price.setPadding(dp(8),0,dp(8),dp(4));price.setMaxLines(1);price.setEllipsize(android.text.TextUtils.TruncateAt.END);row.addView(price);
+        if(!item.extraSummary.isEmpty()){TextView extra=text(item.extraSummary,11,true);
+            extra.setTextColor(0xFF218358);extra.setSingleLine(false);extra.setMaxLines(2);extra.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            extra.setPadding(dp(8),0,dp(8),dp(3));row.addView(extra);}
         row.setAlpha(item.available?1f:.55f);row.setContentDescription(title+(item.available?" แตะเปิดงาน":" แจ้งเตือนหมดอายุ"));
-        row.setOnClickListener(v->{if(item.available)open.accept(item);else Toast.makeText(context,"แจ้งเตือนนี้ไม่อยู่แล้ว",Toast.LENGTH_SHORT).show();});
+        row.setOnClickListener(v->{if(item.available)open.accept(item);else failed(item);});
     }
     private void blink(TextView mark){
         ObjectAnimator blink=ObjectAnimator.ofFloat(mark,View.ALPHA,1f,.25f);blink.setDuration(125);blink.setRepeatCount(5);blink.setRepeatMode(ValueAnimator.REVERSE);
@@ -166,8 +172,9 @@ final class FloatingJobView {
         panelParams.x=Math.max(0,Math.min(panelParams.x,screenWidth()-panelParams.width));
         int available=screenHeight()-dp(110);
         int count=rows.getChildCount();
-        int content=count==0?rowHeight():count*(rowHeight()+dp(4));
-        int viewport=model.mode==FloatingJobs.Mode.PREVIEW?rowHeight()+dp(4):Math.min(content,Math.round((rowHeight()+dp(4))*3.5f));
+        int content=0;for(int i=0;i<count;i++){LinearLayout.LayoutParams l=(LinearLayout.LayoutParams)rows.getChildAt(i).getLayoutParams();content+=l.height+l.bottomMargin;}
+        if(count==0)content=rowHeight();
+        int window=0;for(int i=0;i<Math.min(4,count);i++){LinearLayout.LayoutParams lp=(LinearLayout.LayoutParams)rows.getChildAt(i).getLayoutParams();window+=Math.round((lp.height+lp.bottomMargin)*(i<3?1f:.5f));}int viewport=model.mode==FloatingJobs.Mode.PREVIEW?content:Math.min(content,Math.max(rowHeight(),window));
         scroll.getLayoutParams().height=Math.max(1,Math.min(viewport,available-dp(10)));
         panelParams.height=scroll.getLayoutParams().height+dp(10);
         panelParams.y=Math.max(0,Math.min(fabParams.y,screenHeight()-panelParams.height-dp(70)));

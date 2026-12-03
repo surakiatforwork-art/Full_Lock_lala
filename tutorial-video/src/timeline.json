@@ -1,0 +1,735 @@
+{
+  "fps": 30,
+  "duration": 4806,
+  "scenes": [
+    {
+      "id": "intro",
+      "eyebrow": "FULL LOCK · คู่มือเริ่มต้น",
+      "title": "เลือกงานที่ใช่\nเริ่มได้ทีละขั้น",
+      "note": "ช่วยเปิดงาน • คุณปัดรับงานเอง",
+      "visual": "intro",
+      "lines": [
+        "ฟูลล็อก ช่วยอ่านแจ้งเตือน และเปิดงานที่ตรงเงื่อนไขให้ครับ",
+        "ส่วนการรับงาน คุณยังต้องปัดยืนยันในแอป ลาล่ามูฟ ไดรเวอร์ เอง"
+      ],
+      "start": 0,
+      "duration": 329,
+      "clips": [
+        {
+          "src": "audio/intro-0.mp3",
+          "fromFrame": 18,
+          "frames": 130
+        },
+        {
+          "src": "audio/intro-1.mp3",
+          "fromFrame": 157,
+          "frames": 142
+        }
+      ],
+      "captions": [
+        {
+          "text": "ฟูลล็อก ช่วยอ่านแจ้งเตือน และเปิดงานที่ตรง",
+          "startMs": 702.625,
+          "endMs": 3189.457,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "เงื่อนไขให้ครับ",
+          "startMs": 3215.791,
+          "endMs": 4005.291,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ส่วนการรับงาน คุณยังต้องปัดยืนยันในแอป ลาล่า",
+          "startMs": 5335.958333333333,
+          "endMs": 8099.124333333333,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "มูฟ ไดรเวอร์ เอง",
+          "startMs": 8112.291333333333,
+          "endMs": 9033.333333333332,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "download",
+      "eyebrow": "01 / ติดตั้ง",
+      "title": "ดาวน์โหลด\nจากเว็บทางการ",
+      "note": "lalamove-helper.vercel.app",
+      "visual": "download",
+      "lines": [
+        "เริ่มจากเข้าเว็บไซต์ตามลิงก์ใต้คลิป แล้วกด ดาวน์โหลดแอป",
+        "เปิดไฟล์ที่ดาวน์โหลด เพื่อติดตั้งฟูลล็อก บนโทรศัพท์แอนดรอยด์"
+      ],
+      "start": 329,
+      "duration": 304,
+      "clips": [
+        {
+          "src": "audio/download-0.mp3",
+          "fromFrame": 18,
+          "frames": 119
+        },
+        {
+          "src": "audio/download-1.mp3",
+          "fromFrame": 146,
+          "frames": 128
+        }
+      ],
+      "captions": [
+        {
+          "text": "เริ่มจากเข้าเว็บไซต์ตามลิงก์ใต้คลิป แล้วกด",
+          "startMs": 702.625,
+          "endMs": 3057.916,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ดาวน์โหลดแอป",
+          "startMs": 3084.208,
+          "endMs": 3663.166,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "เปิดไฟล์ที่ดาวน์โหลด เพื่อติดตั้งฟูลล็อก บน",
+          "startMs": 4969.291666666666,
+          "endMs": 7232.457666666666,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "โทรศัพท์แอนดรอยด์",
+          "startMs": 7271.916666666666,
+          "endMs": 8179.832666666666,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "eyebrow": "02 / เตรียมเครื่อง",
+      "title": "เปิดแอปครั้งแรก\nอนุญาตทีละข้อ",
+      "note": "หน้าตั้งค่าอาจต่างกันตามรุ่นโทรศัพท์",
+      "visual": "permissions",
+      "lines": [
+        "เมื่อเปิดครั้งแรก แอปจะพาไปตั้งค่าสิทธิ์ที่ยังขาด ทีละข้อครับ",
+        "อนุญาตแล้วกดย้อนกลับมาที่ฟูลล็อก เพื่อไปข้อถัดไป"
+      ],
+      "start": 633,
+      "duration": 320,
+      "clips": [
+        {
+          "src": "audio/permissions-0.mp3",
+          "fromFrame": 18,
+          "frames": 138
+        },
+        {
+          "src": "audio/permissions-1.mp3",
+          "fromFrame": 165,
+          "frames": 125
+        }
+      ],
+      "captions": [
+        {
+          "text": "เมื่อเปิดครั้งแรก แอปจะพาไปตั้งค่าสิทธิ์ที่",
+          "startMs": 702.625,
+          "endMs": 3044.75,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ยังขาด ทีละข้อครับ",
+          "startMs": 3084.208,
+          "endMs": 4268.416,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "อนุญาตแล้วกดย้อนกลับมาที่ฟูลล็อก เพื่อไปข้อ",
+          "startMs": 5602.625,
+          "endMs": 8181.5830000000005,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ถัดไป",
+          "startMs": 8221.041000000001,
+          "endMs": 8734.207,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "permission-list",
+      "eyebrow": "02 / สิทธิ์ที่ต้องใช้",
+      "title": "ให้สิทธิ์ครบ\nเพื่อทำงานต่อเนื่อง",
+      "note": "กลับมาแก้ได้ที่เมนู ☰ → Permission settings",
+      "visual": "permission-list",
+      "lines": [
+        "เปิดการอ่านแจ้งเตือน ปุ่มลอย และข้อมูลการใช้งาน เพื่อซ่อนปุ่มเมื่อเปิดไดรเวอร์",
+        "อนุญาตแจ้งเตือน และตั้งค่าแบตเตอรี่ให้ทำงานเบื้องหลัง จากนั้นกลับมากด เริ่มใช้งาน"
+      ],
+      "start": 953,
+      "duration": 407,
+      "clips": [
+        {
+          "src": "audio/permission-list-0.mp3",
+          "fromFrame": 18,
+          "frames": 164
+        },
+        {
+          "src": "audio/permission-list-1.mp3",
+          "fromFrame": 191,
+          "frames": 186
+        }
+      ],
+      "captions": [
+        {
+          "text": "เปิดการอ่านแจ้งเตือน ปุ่มลอย และข้อมูลการใช้",
+          "startMs": 702.625,
+          "endMs": 3347.375,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "งาน เพื่อซ่อนปุ่มเมื่อเปิดไดรเวอร์",
+          "startMs": 3386.833,
+          "endMs": 5136.833,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "อนุญาตแจ้งเตือน และตั้งค่าแบตเตอรี่ให้ทำงาน",
+          "startMs": 6469.291666666666,
+          "endMs": 9087.748666666666,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "เบื้องหลัง จากนั้นกลับมากด เริ่มใช้งาน",
+          "startMs": 9127.207666666665,
+          "endMs": 11627.207666666665,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "eyebrow": "03 / เลือกโปรไฟล์",
+      "title": "เริ่มจาก\nโปรไฟล์เริ่มต้น",
+      "note": "แก้ค่าแล้วบันทึกลงโปรไฟล์ที่เลือกทันที",
+      "visual": "profile",
+      "lines": [
+        "ที่หน้าตัวกรอง ใช้โปรไฟล์เริ่มต้นได้เลย หรือกดจัดการโปรไฟล์ เพื่อสร้างชื่อใหม่",
+        "ค่าที่ปรับจะบันทึกลงโปรไฟล์ที่เลือกให้อัตโนมัติ ไม่ต้องกดบันทึกซ้ำครับ"
+      ],
+      "start": 1360,
+      "duration": 372,
+      "clips": [
+        {
+          "src": "audio/profile-0.mp3",
+          "fromFrame": 18,
+          "frames": 156
+        },
+        {
+          "src": "audio/profile-1.mp3",
+          "fromFrame": 183,
+          "frames": 159
+        }
+      ],
+      "captions": [
+        {
+          "text": "ที่หน้าตัวกรอง ใช้โปรไฟล์เริ่มต้นได้เลย หรือกด",
+          "startMs": 702.625,
+          "endMs": 3215.791,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "จัดการโปรไฟล์ เพื่อสร้างชื่อใหม่",
+          "startMs": 3242.125,
+          "endMs": 4873.707,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ค่าที่ปรับจะบันทึกลงโปรไฟล์ที่เลือกให้",
+          "startMs": 6202.625,
+          "endMs": 8505.249,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "อัตโนมัติ ไม่ต้องกดบันทึกซ้ำครับ",
+          "startMs": 8505.25,
+          "endMs": 10465.791000000001,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "eyebrow": "04 / ตั้งราคา",
+      "title": "กำหนดช่วงราคา\nที่คุณต้องการ",
+      "note": "ตัวอย่าง: 100–200 บาท • ค่าธรรมเนียม 20%",
+      "visual": "price",
+      "lines": [
+        "เปิดตัวกรองราคา แล้วกรอกราคาต่ำสุด และสูงสุดที่ต้องการ",
+        "เลือกวิธีคิดราคา และค่าธรรมเนียมให้ตรงกับการใช้งาน โดยทิปจะบวกหลังหักค่าธรรมเนียม"
+      ],
+      "start": 1732,
+      "duration": 373,
+      "clips": [
+        {
+          "src": "audio/price-0.mp3",
+          "fromFrame": 18,
+          "frames": 136
+        },
+        {
+          "src": "audio/price-1.mp3",
+          "fromFrame": 163,
+          "frames": 180
+        }
+      ],
+      "captions": [
+        {
+          "text": "เปิดตัวกรองราคา แล้วกรอกราคาต่ำสุด และสูงสุด",
+          "startMs": 702.625,
+          "endMs": 3478.916,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ที่ต้องการ",
+          "startMs": 3492.125,
+          "endMs": 4215.791,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "เลือกวิธีคิดราคา และค่าธรรมเนียมให้ตรงกับการ",
+          "startMs": 5535.958333333334,
+          "endMs": 8022.7913333333345,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ใช้งาน โดยทิปจะบวกหลังหักค่าธรรมเนียม",
+          "startMs": 8022.7913333333345,
+          "endMs": 10483.332333333334,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "eyebrow": "05 / เลือกเส้นทาง",
+      "title": "ระบุพื้นที่\nที่อยากไป",
+      "note": "ต้องการทุกพื้นที่? ปิดตัวกรองเส้นทางนั้น",
+      "visual": "route",
+      "lines": [
+        "เปิดต้นทาง หรือปลายทางที่ต้องการ แล้วใส่ชื่อแขวงหรือตำบล คั่นแต่ละชื่อด้วยจุลภาค",
+        "ถ้ามีพื้นที่ที่ไม่อยากไป ให้ขยายเส้นทางที่ไม่ต้องการ แล้วเพิ่มชื่อไว้ได้ครับ"
+      ],
+      "start": 2105,
+      "duration": 394,
+      "clips": [
+        {
+          "src": "audio/route-0.mp3",
+          "fromFrame": 18,
+          "frames": 172
+        },
+        {
+          "src": "audio/route-1.mp3",
+          "fromFrame": 199,
+          "frames": 165
+        }
+      ],
+      "captions": [
+        {
+          "text": "เปิดต้นทาง หรือปลายทางที่ต้องการ แล้วใส่ชื่อ",
+          "startMs": 702.625,
+          "endMs": 3084.207,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "แขวงหรือตำบล คั่นแต่ละชื่อด้วยจุลภาค",
+          "startMs": 3097.375,
+          "endMs": 5400.0,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ถ้ามีพื้นที่ที่ไม่อยากไป ให้ขยายเส้นทางที่ไม่",
+          "startMs": 6735.958333333334,
+          "endMs": 9380.708333333334,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ต้องการ แล้วเพิ่มชื่อไว้ได้ครับ",
+          "startMs": 9433.333333333334,
+          "endMs": 11222.832333333334,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "eyebrow": "06 / ประเภทงาน",
+      "title": "เลือกงาน\nให้ตรงกับคุณ",
+      "note": "ขนส่งสินค้า หรือ รับ-ส่งผู้โดยสาร",
+      "visual": "types",
+      "lines": [
+        "เลือกขนส่งสินค้า หรือรับส่งผู้โดยสาร อย่างใดอย่างหนึ่ง",
+        "ส่วนเวลารับงาน เลือกขนส่งทันที งานล่วงหน้า หรือเลือกทั้งสองอย่างได้ครับ"
+      ],
+      "start": 2499,
+      "duration": 322,
+      "clips": [
+        {
+          "src": "audio/types-0.mp3",
+          "fromFrame": 18,
+          "frames": 118
+        },
+        {
+          "src": "audio/types-1.mp3",
+          "fromFrame": 145,
+          "frames": 147
+        }
+      ],
+      "captions": [
+        {
+          "text": "เลือกขนส่งสินค้า หรือรับส่งผู้โดยสาร อย่างใด",
+          "startMs": 702.625,
+          "endMs": 3110.541,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "อย่างหนึ่ง",
+          "startMs": 3150.0,
+          "endMs": 3610.541,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ส่วนเวลารับงาน เลือกขนส่งทันที งานล่วงหน้า หรือ",
+          "startMs": 4935.958333333333,
+          "endMs": 7620.1653333333325,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "เลือกทั้งสองอย่างได้ครับ",
+          "startMs": 7620.166333333333,
+          "endMs": 8817.540333333332,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "eyebrow": "07 / เริ่มเปิดงาน",
+      "title": "ปัดจนสุด\nแล้วปล่อยนิ้ว",
+      "note": "แตะเพื่อหยุด → กดยืนยัน",
+      "visual": "start",
+      "lines": [
+        "พร้อมแล้ว ปัดแถบเริ่มไปจนสุด และปล่อยนิ้ว เพื่อเปิดงานอัตโนมัติ",
+        "แอปจะเปิดเฉพาะงานที่ตรงเงื่อนไข หากต้องการหยุด ให้แตะแถบเดิม แล้วกดยืนยัน"
+      ],
+      "start": 2821,
+      "duration": 377,
+      "clips": [
+        {
+          "src": "audio/start-0.mp3",
+          "fromFrame": 18,
+          "frames": 144
+        },
+        {
+          "src": "audio/start-1.mp3",
+          "fromFrame": 171,
+          "frames": 176
+        }
+      ],
+      "captions": [
+        {
+          "text": "พร้อมแล้ว ปัดแถบเริ่มไปจนสุด และปล่อยนิ้ว เพื่อ",
+          "startMs": 702.625,
+          "endMs": 3452.625,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "เปิดงานอัตโนมัติ",
+          "startMs": 3505.25,
+          "endMs": 4465.791,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "แอปจะเปิดเฉพาะงานที่ตรงเงื่อนไข หากต้องการ",
+          "startMs": 5802.625,
+          "endMs": 8697.375,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "หยุด ให้แตะแถบเดิม แล้วกดยืนยัน",
+          "startMs": 8736.833,
+          "endMs": 10644.749,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "floating",
+      "eyebrow": "08 / ดูงานจากปุ่มลอย",
+      "title": "แตะผีน้อย\nเพื่อดูรายการงาน",
+      "note": "รายการล่าสุดอยู่บนสุด • เลื่อนได้ 10 งาน",
+      "visual": "floating",
+      "lines": [
+        "ตัวเลขบนกล่อง คือจำนวนงานที่ยังไม่ได้เปิดดู แตะผีน้อย เพื่อดูรายการล่าสุด",
+        "แตะรายการเพื่อเปิดงานได้ แม้ยังไม่เริ่มโหมดอัตโนมัติ เครื่องหมายถูกสีเขียว หมายถึงตรงเงื่อนไข"
+      ],
+      "start": 3198,
+      "duration": 401,
+      "clips": [
+        {
+          "src": "audio/floating-0.mp3",
+          "fromFrame": 18,
+          "frames": 161
+        },
+        {
+          "src": "audio/floating-1.mp3",
+          "fromFrame": 188,
+          "frames": 183
+        }
+      ],
+      "captions": [
+        {
+          "text": "ตัวเลขบนกล่อง คือจำนวนงานที่ยังไม่ได้เปิดดู",
+          "startMs": 702.625,
+          "endMs": 3321.041,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "แตะผีน้อย เพื่อดูรายการล่าสุด",
+          "startMs": 3360.541,
+          "endMs": 5044.749,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "แตะรายการเพื่อเปิดงานได้ แม้ยังไม่เริ่มโหมด",
+          "startMs": 6369.291666666667,
+          "endMs": 8579.832666666667,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "อัตโนมัติ เครื่องหมายถูกสีเขียว หมายถึงตรง",
+          "startMs": 8592.999666666667,
+          "endMs": 10856.124666666667,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "เงื่อนไข",
+          "startMs": 10882.457666666667,
+          "endMs": 11448.248666666666,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "eyebrow": "09 / ตรวจย้อนหลัง",
+      "title": "เปิดประวัติ\nดูเหตุผลได้",
+      "note": "แจ้งเตือนหมดอายุแล้วอาจเปิดงานไม่ได้",
+      "visual": "history",
+      "lines": [
+        "เปิดประวัติงาน เพื่อดูว่างานผ่านเงื่อนไขหรือไม่ และเพราะอะไร",
+        "แตะรายการเพื่อเปิดงานได้ หากแจ้งเตือนหมดอายุ แอปจะแสดงว่า เปิดงานไม่ได้แล้ว"
+      ],
+      "start": 3599,
+      "duration": 364,
+      "clips": [
+        {
+          "src": "audio/history-0.mp3",
+          "fromFrame": 18,
+          "frames": 142
+        },
+        {
+          "src": "audio/history-1.mp3",
+          "fromFrame": 169,
+          "frames": 165
+        }
+      ],
+      "captions": [
+        {
+          "text": "เปิดประวัติงาน เพื่อดูว่างานผ่านเงื่อนไขหรือ",
+          "startMs": 702.625,
+          "endMs": 3426.291,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ไม่ และเพราะอะไร",
+          "startMs": 3439.458,
+          "endMs": 4386.8330000000005,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "แตะรายการเพื่อเปิดงานได้ หากแจ้งเตือนหมดอายุ",
+          "startMs": 5735.958333333334,
+          "endMs": 8196.499333333333,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "แอปจะแสดงว่า เปิดงานไม่ได้แล้ว",
+          "startMs": 8196.499333333333,
+          "endMs": 10209.666333333334,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "import",
+      "eyebrow": "ทางเลือก / ใช้โปรไฟล์จากเว็บ",
+      "title": "ตั้งค่าบนเว็บ\nแล้วนำเข้าได้",
+      "note": "ไม่จำเป็นต้องทำขั้นตอนนี้เพื่อเริ่มใช้งาน",
+      "visual": "import",
+      "lines": [
+        "หากต้องการเลือกพื้นที่จำนวนมาก ใช้หน้าตั้งค่าโปรไฟล์บนเว็บไซต์ แล้วดาวน์โหลดไฟล์ เอฟ แอล พี",
+        "กลับมาที่แอป กดจัดการโปรไฟล์ นำเข้า แล้วเลือกไฟล์ที่ดาวน์โหลด จากนั้นเลือกโปรไฟล์นั้นใช้งานครับ"
+      ],
+      "start": 3963,
+      "duration": 462,
+      "clips": [
+        {
+          "src": "audio/import-0.mp3",
+          "fromFrame": 18,
+          "frames": 199
+        },
+        {
+          "src": "audio/import-1.mp3",
+          "fromFrame": 226,
+          "frames": 206
+        }
+      ],
+      "captions": [
+        {
+          "text": "หากต้องการเลือกพื้นที่จำนวนมาก ใช้หน้าตั้งค่า",
+          "startMs": 702.625,
+          "endMs": 3386.833,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "โปรไฟล์บนเว็บไซต์ แล้วดาวน์โหลดไฟล์ เอฟ แอล พี",
+          "startMs": 3439.458,
+          "endMs": 6321.041,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "กลับมาที่แอป กดจัดการโปรไฟล์ นำเข้า แล้วเลือก",
+          "startMs": 7635.958333333333,
+          "endMs": 10675.416333333333,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ไฟล์ที่ดาวน์โหลด จากนั้นเลือกโปรไฟล์นั้นใช้",
+          "startMs": 10675.458333333332,
+          "endMs": 12991.249333333333,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "งานครับ",
+          "startMs": 13030.708333333332,
+          "endMs": 13478.041333333333,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "eyebrow": "พร้อมใช้งานแล้ว",
+      "title": "แอปช่วยเปิดงาน\nคุณเลือกปัดรับเอง",
+      "note": "Full Lock · Dev by PHANToM",
+      "visual": "outro",
+      "lines": [
+        "ตั้งค่าสิทธิ์ เลือกเงื่อนไข แล้วปัดเริ่ม แค่นี้ก็พร้อมใช้งานครับ",
+        "อย่าลืมว่า ขณะอยู่หน้าไดรเวอร์ หากไม่มีแจ้งเตือนส่งออกมา ฟูลล็อกจะอ่านงานนั้นไม่ได้"
+      ],
+      "start": 4425,
+      "duration": 381,
+      "clips": [
+        {
+          "src": "audio/outro-0.mp3",
+          "fromFrame": 18,
+          "frames": 134
+        },
+        {
+          "src": "audio/outro-1.mp3",
+          "fromFrame": 161,
+          "frames": 190
+        }
+      ],
+      "captions": [
+        {
+          "text": "ตั้งค่าสิทธิ์ เลือกเงื่อนไข แล้วปัดเริ่ม แค่นี้",
+          "startMs": 702.625,
+          "endMs": 3044.749,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "ก็พร้อมใช้งานครับ",
+          "startMs": 3084.208,
+          "endMs": 4136.832,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "อย่าลืมว่า ขณะอยู่หน้าไดรเวอร์ หากไม่มีแจ้ง",
+          "startMs": 5469.291666666666,
+          "endMs": 8035.082666666666,
+          "timestampMs": null,
+          "confidence": null
+        },
+        {
+          "text": "เตือนส่งออกมา ฟูลล็อกจะอ่านงานนั้นไม่ได้",
+          "startMs": 8048.249666666667,
+          "endMs": 10758.749666666667,
+          "timestampMs": null,
+          "confidence": null
+        }
+      ]
+    }
+  ]
+}

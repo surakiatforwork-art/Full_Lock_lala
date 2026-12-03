@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+// Standalone module visible to LSPatch; never replaces production probe.
+def lspatchEdition = project.hasProperty('lspatchEdition')
+android {
+ namespace 'com.fulllock.probe'
+ compileSdk 35
+ defaultConfig { applicationId 'com.fulllock.driverprobe'; manifestPlaceholders = [probeLabel: (lspatchEdition ? 'Full Lock LSPatch Module (Lab)' : 'Full Lock Driver Probe'), probeDescription: (lspatchEdition ? 'LSPatch Legacy API 82 test module; non-root bridge is not implemented' : 'อ่านงานและเปิดรายละเอียดให้ Full Lock • ไม่ปัดรับงาน')]; minSdk 26; targetSdk 35; versionCode 55; versionName '0.0.55'; testInstrumentationRunner 'com.fulllock.probe.BadgeChecks' }
+ buildTypes { debug { if(lspatchEdition) { applicationIdSuffix '.lspatch'; versionNameSuffix '-lspatch-lab' } }; release { debuggable false; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { compileOnly files('libs/xposed-api-82.jar') }
+
+android.sourceSets.main.java.srcDir(rootProject.file("shared/src/main/java"))
+
+// The production app and its bundled module share the official signing identity.
+if (project(':app').android.signingConfigs.findByName('production') != null) {
+ android.signingConfigs { production { initWith project(':app').android.signingConfigs.production } }
+ android.buildTypes.release.signingConfig = android.signingConfigs.production
+}
+
+android.sourceSets.main.java.srcDir(rootProject.file("transport/src/main/java"))
+
+if (project.hasProperty("overlayDrawChecks")) { android.buildTypes.debug.applicationIdSuffix = ".qa" }
+
+if(project.hasProperty("overlayDrawChecks")){dependencies {androidTestImplementation files("libs/xposed-api-82.jar")}}
