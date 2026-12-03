@@ -30,6 +30,8 @@ node_modules/
 /.blarc
 *.log
 *.apk
+# Public release downloads are intentionally versioned by the publishing workflow.
+!/web/downloads/FullLock*.apk
 *.aab
 *.apks
 *.xapk
