@@ -22,6 +22,9 @@ public final class LocalRelayMain {
 
    throw new SecurityException("Unexpected relay operation");
   }};
-  Handler handler=new Handler(Looper.getMainLooper());handler.post(new Runnable(){public void run(){if(SystemClock.elapsedRealtime()-heartbeat>10000)System.exit(0);if(control==null)publish("com.fulllock.app");if(probe==null)publish("com.lalamove.global.driver.sea");handler.postDelayed(this,1000);}void publish(String name){try{Intent intent=new Intent(RelayEndpoint.ACTION).setPackage(name);Bundle bundle=new Bundle();bundle.putBinder("relay",relay);intent.putExtras(bundle);context.sendBroadcastAsUser(intent,android.os.Process.myUserHandle());}catch(Exception ignored){}}});Looper.loop();
+  Handler handler=new Handler(Looper.getMainLooper());handler.post(new Runnable(){public void run(){if(SystemClock.elapsedRealtime()-heartbeat>10000)System.exit(0);if(control==null)publish("com.fulllock.app");if(probe==null)publish("com.lalamove.global.driver.sea");handler.postDelayed(this,1000);}
+  // main() exits unless UID is root; this helper is never run as the app UID.
+  @android.annotation.SuppressLint("MissingPermission")
+  void publish(String name){try{Intent intent=new Intent(RelayEndpoint.ACTION).setPackage(name);Bundle bundle=new Bundle();bundle.putBinder("relay",relay);intent.putExtras(bundle);context.sendBroadcastAsUser(intent,android.os.Process.myUserHandle());}catch(Exception ignored){}}});Looper.loop();
  }
 }

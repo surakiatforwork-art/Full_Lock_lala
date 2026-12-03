@@ -5,12 +5,20 @@ const info=JSON.parse(await readFile('web/downloads/version.json','utf8'));
 const apk=await readFile('dist/web/downloads/FullLock.apk');
 assert.equal(createHash('sha256').update(apk).digest('hex'),info.sha256);
 assert.equal(apk.length,info.bytes);assert.equal(apk.subarray(0,2).toString(),'PK');
-assert.equal((await readFile('dist/web/downloads/SHA256SUMS.txt','utf8')).trim(),`${info.sha256}  FullLock.apk`);
+const sums=(await readFile('dist/web/downloads/SHA256SUMS.txt','utf8')).trim().split(/\r?\n/);
+assert.deepEqual(sums,[`${info.sha256}  FullLock.apk`,`${info.sha256}  ${info.filename}`]);
+const versioned=await readFile(`dist/web/downloads/${info.filename}`);
+assert.equal(createHash('sha256').update(versioned).digest('hex'),info.sha256);
+assert.deepEqual(versioned,apk);
 const html=await readFile('dist/index.html','utf8')+await readFile('dist/profile.html','utf8');
-assert.equal([...html.matchAll(/href="web\/downloads\/FullLock.apk" download="FullLock.apk"/g)].length,4);
+assert.equal([...html.matchAll(/href="download.html"/g)].length,4);
+const download=await readFile('dist/download.html','utf8');
+assert.ok(download.includes('id="apk-download"'));
+assert.ok(download.includes('src="web/download.mjs"'));
 assert.ok(!html.includes('github.com/surakiatforwork-art'));
-assert.deepEqual((await readdir('dist')).sort(),['.nojekyll','index.html','profile.html','tools','web']);
+assert.deepEqual((await readdir('dist')).sort(),['.nojekyll','admin','download.html','index.html','profile.html','tools','web']);
+assert.deepEqual(await readdir('dist/admin'),['index.html']);
 assert.deepEqual(await readdir('dist/tools'),['flp-web-codec.mjs']);
-async function scan(folder){for(const name of await readdir(folder)){const path=folder+'/'+name,stat=await lstat(path);assert.ok(!stat.isSymbolicLink());assert.ok(!/\.(java|gradle|jks|keystore|p12|properties)$/i.test(name));if(stat.isDirectory())await scan(path);}}
+async function scan(folder){for(const name of await readdir(folder)){const path=folder+'/'+name,stat=await lstat(path);assert.ok(!stat.isSymbolicLink());assert.ok(!/\.(java|gradle|jks|keystore|p12|pfx|pem|key|p8|properties)$/i.test(name));assert.ok(!/^\.env/i.test(name));if(stat.isDirectory())await scan(path);}}
 await scan('dist');
-console.log(`Website download checks passed: ${info.version}, verified APK, 4 direct links, public-only package`);
+console.log(`Website download checks passed: ${info.version}, stable/versioned APK checksums, download page, public-only package`);

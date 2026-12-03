@@ -26,3 +26,13 @@ Website checks: failed at website-checks.mjs:30 (legacy direct-link count expect
 Website-download checks: failed at website-download-checks.mjs:8 (SHA256SUMS contains both stable and versioned APK lines; test expects one).
 These failures are recorded as outstanding; they were not hidden, suppressed, or repaired as part of repository synchronization.
 No deployment, release publication, test-device reinstallation, or hook behavior change was performed in this task.
+
+Follow-up resolution — 2026-12-03
+The previously recorded failing checks now pass:
+- LocalRelayMain: narrow MissingPermission lint suppression on the publish helper, justified by the existing root-only entry guard. No new privileged app permission or runtime bypass was introduced.
+- RelayEndpoint: narrow lint suppression for the legacy API branch; API 33+ already supplies RECEIVER_EXPORTED and the DUMP sender permission remains required.
+- Control-center test harness updated to the current signed-envelope API, mock cache/locks, explicit registration, and actor authorization. It now also checks unsigned/tampered/expired request rejection and retry idempotency using an ephemeral test-only secret.
+- Website tests follow the dedicated download page and verify both stable and versioned APK checksum entries. Public-package checks also reject additional private-key formats and .env files.
+- Release assemble, 6 Android unit tests, full lintRelease, control-center checks, website checks, website-download checks, and advanced FLP checks all passed.
+Lint warnings remain for separate review; these changes do not claim a complete security audit or runtime compatibility test on every Android version.
+No production backend deployment, website release, or device reinstall performed.

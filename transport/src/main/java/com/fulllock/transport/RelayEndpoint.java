@@ -13,6 +13,8 @@ public final class RelayEndpoint {
  private final Context context;private final Dispatcher dispatcher;
  private volatile IBinder remote;private volatile String state="waiting";
  private final BroadcastReceiver receiver=new BroadcastReceiver(){public void onReceive(Context c,Intent intent){if(intent.getExtras()==null)return;IBinder candidate=intent.getExtras().getBinder("relay");if(candidate==null)return;new Thread(()->handshake(candidate),"relay-handshake").start();}};
+ // API 33+ explicitly exports this permission-protected receiver; older APIs use the legacy overload.
+ @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
  public RelayEndpoint(Context context,Dispatcher dispatcher){this.context=context;this.dispatcher=dispatcher;IntentFilter filter=new IntentFilter(ACTION);if(Build.VERSION.SDK_INT>=33)context.registerReceiver(receiver,filter,"android.permission.DUMP",null,Context.RECEIVER_EXPORTED);else context.registerReceiver(receiver,filter,"android.permission.DUMP",null);}
  public boolean connected(){IBinder binder=remote;return binder!=null&&binder.isBinderAlive();}
  public String status(){return state;}
